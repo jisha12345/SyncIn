@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incentive Revenue Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Incentive Revenue Dashboard</h1>
+      <p class="subtitle">Real-time view of improvement and decline in revenue performance</p>
+    </div>
+    <div class="live-pill" id="liveStatus">LIVE</div>
+  </header>
+
+  <section class="pillar-grid">
+    <article class="pillar fairness">
+      <h3>Fairness</h3>
+      <p>Equal opportunity for all tiers to earn incentives</p>
+      <strong id="fairnessScore">0%</strong>
+    </article>
+    <article class="pillar transparency">
+      <h3>Transparency</h3>
+      <p>Real-time dashboards, daily scorecards, weekly leaderboards</p>
+      <strong id="transparencyScore">0%</strong>
+    </article>
+    <article class="pillar motivation">
+      <h3>Motivation</h3>
+      <p>Progressive payout bands with milestone bonuses</p>
+      <strong id="motivationScore">0%</strong>
+    </article>
+    <article class="pillar agility">
+      <h3>Agility</h3>
+      <p>Monthly recalibration based on operations data</p>
+      <strong id="agilityScore">0%</strong>
+    </article>
+  </section>
+
+  <section class="kpi-grid">
+    <article class="kpi">
+      <h4>Current Revenue</h4>
+      <p id="currentRevenue">$0</p>
+    </article>
+    <article class="kpi">
+      <h4>Change vs Last Tick</h4>
+      <p id="tickChange">$0</p>
+    </article>
+    <article class="kpi">
+      <h4>Trend Status</h4>
+      <p id="trendStatus">Stable</p>
+    </article>
+    <article class="kpi">
+      <h4>Incentive Payout</h4>
+      <p id="payoutAmount">$0</p>
+    </article>
+  </section>
+
+  <section class="controls">
+    <label for="volatility">Volatility</label>
+    <input id="volatility" type="range" min="1" max="20" value="8" />
+    <button id="toggleStream">Pause</button>
+    <button id="resetData">Reset</button>
+  </section>
+
+  <section class="chart-card">
+    <h3>Revenue Trend (Real-Time)</h3>
+    <canvas id="revenueChart" width="1200" height="300"></canvas>
+  </section>
+
+  <section class="chart-card">
+    <h3>Incentive Payout Trend</h3>
+    <canvas id="payoutChart" width="1200" height="220"></canvas>
+  </section>
+
+  <section class="feed-card">
+    <h3>Improvement / Decline Feed</h3>
+    <ul id="eventFeed"></ul>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
